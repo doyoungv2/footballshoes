@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYfootball shop - Premium Football Gear</title>
+    <style>
+        /* --- Base Styles --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #111; color: #fff; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #D4FF00;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 16px; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #D4FF00; }
+
+        /* --- Hero Section & Background Slider --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 1;
+        }
+        .bg-slide.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); z-index: 2;
+        }
+
+        .hero-content { position: relative; z-index: 3; }
+
+        .hero h1 { font-size: 60px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 20px; margin-bottom: 40px; color: #ddd; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+        .cta-btn {
+            padding: 18px 40px; font-size: 18px; font-weight: 700; color: #111;
+            background-color: #D4FF00; border: none; border-radius: 50px; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 0 20px rgba(212, 255, 0, 0.3); display: inline-block;
+        }
+        .cta-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(212, 255, 0, 0.5); background-color: #fff; }
+
+        /* --- Falling Football Animation Styles --- */
+        .falling-ball {
+            position: fixed;
+            top: -50px;
+            width: 30px;
+            height: 30px;
+            /* 축구공 이미지 (SVG 아이콘 사용) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23ffffff' d='M464 163.6L392.7 287 256 208.1l-9.7-157.8c11.5-3.5 23.6-5.3 35.7-5.3h48c55.6 0 104.8 25.6 134 65.6zM256 467c-12.1 0-24.2-1.8-35.7-5.3l-9.7-157.8L347.3 383 276 506.4c-6.6 1.1-13.3 1.6-20 1.6zM168 45c0-15 4.4-29.1 12.1-41.1C147.3 16.4 112.4 36.5 86.1 63.9L171.3 212 256 163.1 168 45zm0 422c88 0 168-45 168-163.1l-84.7 48.9-85.2 148.1c26.3 27.4 61.2 47.5 94.1 59.9c-7.7-12-12.1-26.1-12.1-41.1zm295.9-184.1c7.7 12 12.1 26.1 12.1 41.1c0 15-4.4 29.1-12.1 41.1c3.3-24.6 3.3-49.6 0-74.2l-71.2-123.4L340.7 256l52 108.3 71.2-123.4zM48.1 283c-3.3 24.6-3.3 49.6 0 74.2l71.2 123.4L171.3 256l-52-108.3L48.1 271.1c7.7-12 12.1-26.1 12.1-41.1c0-15-4.4-29.1-12.1-41.1zM256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0z'/%3E%3C/svg%3E");
+            background-size: cover;
+            opacity: 0.7;
+            z-index: 9999; /* 가장 위에 보이도록 */
+            pointer-events: none; /* 마우스 클릭 방해 안 하도록 */
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg); /* 화면 아래로 떨어지며 회전 */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <img src="../static/stadium.jpg" alt="">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/3NeDP4C_oRM?si=AhLHYr8054TfTv1O" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.5333079696397!2d127.00349667569324!3d37.56605777203861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca3221436fd47%3A0xec841406c09c3ab8!2zU1NBS0Eg7Iu47Lm0IOuPmeuMgOusuOyngeyYgeygkA!5e0!3m2!1sko!2skr!4v1768369608950!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>    <section class="hero">
+    <header>
+        <div class="logo">DYfootball shop</div>
+        <nav>
+            <ul>
+                <li><a href="#">축구화</a></li>
+                <li><a href="#">축구공</a></li>
+                <li><a href="#">풋살화</a></li>
+                <li><a href="#">축구용품</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1511886929837-354d827aae26?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1560272564-c83b66b1ad12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>DOMINATE THE FIELD<br>WITH DY FOOTBALL</h1>
+            <p>최상의 퍼포먼스를 위한 선택, 당신의 경기를 승리로 이끄십시오.</p>
+            <a href="/search" class="cta-btn">
+                축구화 검색 (Soccershoes Search)
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // 배경 슬라이더 스크립트 (기존 유지)
+        document.addEventListener("DOMContentLoaded", () => {
+            const slides = document.querySelectorAll('.bg-slide');
+            let currentSlide = 0;
+            const slideInterval = 3000;
+
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, slideInterval);
+        });
+
+        // --- [NEW] 스크롤 시 축구공 떨어지는 인터랙션 ---
+        let isScrolling;
+        window.addEventListener('scroll', () => {
+            // 성능을 위해 스크롤이 멈추면 공 생성을 중단합니다.
+            window.clearTimeout(isScrolling);
+            
+            // 공 생성 함수 호출
+            createFallingBall();
+
+            isScrolling = setTimeout(() => {
+                // 스크롤이 멈춘 후 실행될 로직 (필요 시 추가)
+            }, 100);
+        }, false);
+
+        function createFallingBall() {
+            const ball = document.createElement('div');
+            ball.classList.add('falling-ball');
+            
+            // 랜덤한 시작 위치 (가로축)
+            ball.style.left = Math.random() * window.innerWidth + 'px';
+            
+            // 랜덤한 떨어지는 속도 (1s ~ 3s)
+            const duration = Math.random() * 2 + 1;
+            ball.style.animationDuration = duration + 's';
+
+            document.body.appendChild(ball);
+
+            // 애니메이션이 끝나면 요소 삭제 (메모리 관리)
+            setTimeout(() => {
+                ball.remove();
+            }, duration * 1000);
+        }
+    </script>
+
+</body>
+</html>
